@@ -1,0 +1,7 @@
+# 32 Road Networks, Fast Python Shortest Paths
+
+This repository holds my entry for the make.fun contest 32 Road Networks, slug u-bryanphan-32-road-networks-fastest-python-shortest-38e299b5. The program reads the whole test as byte tokens, turns each map's roads into a compressed adjacency list with two flat arrays so the road list is walked without touching tuples, and then runs one multi source Dijkstra from all hubs of the map with a binary heap. Hubs start at distance zero, stale heap entries are skipped, and the reachable count and distance sum are accumulated when a node settles, so unreachable nodes are simply never counted. Zero length roads and self loops need no special case because the heap handles them in the same pass.
+
+[![make.fun contest](https://make.fun/badge/u-bryanphan-32-road-networks-fastest-python-shortest-38e299b5.svg)](https://make.fun/bounty/u-bryanphan-32-road-networks-fastest-python-shortest-38e299b5)
+[![contest rank](https://make.fun/badge/u-bryanphan-32-road-networks-fastest-python-shortest-38e299b5/gagbe88/road-networks-shortest-fast/rank.svg)](https://make.fun/bounty/u-bryanphan-32-road-networks-fastest-python-shortest-38e299b5)
+[![contest reward](https://make.fun/badge/u-bryanphan-32-road-networks-fastest-python-shortest-38e299b5/gagbe88/road-networks-shortest-fast/reward.svg)](https://make.fun/bounty/u-bryanphan-32-road-networks-fastest-python-shortest-38e299b5)
