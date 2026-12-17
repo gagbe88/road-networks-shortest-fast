@@ -1,5 +1,5 @@
 import os
-from heapq import heappush, heappop
+from heapq import heapify, heappop, heappush
 
 
 def solve(data, pos, out):
@@ -12,18 +12,17 @@ def solve(data, pos, out):
     pos += s
 
     deg = [0] * n
-    eu = [0] * m
-    ev = [0] * m
-    ew = [0] * m
-    for i in range(m):
-        u = int(data[pos])
-        v = int(data[pos + 1])
-        w = int(data[pos + 2])
-        pos += 3
-        eu[i] = u
-        ev[i] = v
-        ew[i] = w
+    eu = []
+    ev = []
+    ew = []
+    tokens = iter(data[pos:pos + 3 * m])
+    for u, v, w in zip(tokens, tokens, tokens):
+        u = int(u)
+        eu.append(u)
+        ev.append(int(v))
+        ew.append(int(w))
         deg[u] += 1
+    pos += 3 * m
 
     start = [0] * (n + 1)
     acc = 0
@@ -35,11 +34,10 @@ def solve(data, pos, out):
     fill = start[:]
     to = [0] * m
     wt = [0] * m
-    for i in range(m):
-        u = eu[i]
+    for u, v, w in zip(eu, ev, ew):
         j = fill[u]
-        to[j] = ev[i]
-        wt[j] = ew[i]
+        to[j] = v
+        wt[j] = w
         fill[u] = j + 1
 
     dist = [-1] * n
@@ -48,7 +46,6 @@ def solve(data, pos, out):
         if dist[h] != 0:
             dist[h] = 0
             heap.append((0, h))
-    from heapq import heapify
     heapify(heap)
 
     count = 0
@@ -61,12 +58,11 @@ def solve(data, pos, out):
             continue
         count += 1
         total += d
-        a = start[u]
-        b = start[u + 1]
-        for j in range(a, b):
-            nd = d + wt[j]
+        for j in range(start[u], start[u + 1]):
             v = to[j]
-            if dist[v] < 0 or nd < dist[v]:
+            dv = dist[v]
+            nd = d + wt[j]
+            if dv < 0 or nd < dv:
                 dist[v] = nd
                 push(heap, (nd, v))
     out.append('%d %d' % (count, total))
@@ -84,8 +80,7 @@ def main():
         pos = solve(data, pos, out)
     target = '/output/' + (name[:-3] if name.endswith('.in') else name) + '.out'
     with open(target, 'w') as f:
-        f.write('\n'.join(out))
-        f.write('\n')
+        f.write('\n'.join(out) + '\n')
 
 
 main()
